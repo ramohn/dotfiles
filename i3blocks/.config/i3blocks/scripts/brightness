@@ -1,0 +1,14 @@
+#!/bin/sh
+
+percent=$(brightnessctl -m | cut -d, -f4 | tr -d '%')
+
+if [ "$percent" -gt 70 ]; then
+    icon="󰃠"
+elif [ "$percent" -gt 30 ]; then
+    icon="󰃟"
+else
+    icon="󰃞"
+fi
+
+echo "$icon ${percent}%"
+

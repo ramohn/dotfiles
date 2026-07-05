@@ -1,0 +1,23 @@
+#!/bin/sh
+
+line=$(nmcli -t -f active,ssid,signal dev wifi | awk -F: '$1=="yes"{print $2":"$3}')
+
+if [ -z "$line" ]; then
+    echo "󰤭 Disconnected"
+    exit 0
+fi
+
+ssid=${line%:*}
+signal=${line#*:}
+
+if [ "$signal" -ge 75 ]; then
+    icon="󰤨"
+elif [ "$signal" -ge 50 ]; then
+    icon="󰤥"
+elif [ "$signal" -ge 25 ]; then
+    icon="󰤢"
+else
+    icon="󰤟"
+fi
+
+echo "$icon $ssid"

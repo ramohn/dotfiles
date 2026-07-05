@@ -1,0 +1,23 @@
+#!/bin/sh
+
+volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+
+if echo "$volume" | grep -q "MUTED"; then
+    echo "󰝟 Muted"
+    exit 0
+fi
+
+percent=$(echo "$volume" | awk '{printf("%d", $2 * 100)}')
+
+if [ "$percent" -eq 0 ]; then
+    icon="󰕿"
+elif [ "$percent" -lt 35 ]; then
+    icon="󰖀"
+elif [ "$percent" -lt 70 ]; then
+    icon="󰕾"
+else
+    icon="󰕾"
+fi
+
+echo "$icon ${percent}%"
+
