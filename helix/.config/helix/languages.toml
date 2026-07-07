@@ -1,0 +1,5 @@
+[language-server.lua-language-server.config.Lua]
+runtime = { version = "LuaJIT" }
+
+[language-server.lua-language-server.config.Lua.diagnostics]
+globals = ["vim", "love"]
